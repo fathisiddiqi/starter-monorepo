@@ -22,13 +22,26 @@
 
 ## 🤖 Copy this prompt into your AI agent
 
-> Bootstrap a new project from the template at `github.com/fathisiddiqi/starter-monorepo`:
->
-> 1. Run `npx -y github:fathisiddiqi/starter-monorepo APP_NAME --apps api,web,mobile` (replace `APP_NAME`; pick apps from `api,web,web-admin,blog,mobile` or `all`).
-> 2. `cd APP_NAME && pnpm install`
-> 3. If `api` was picked: `cp apps/api/.env.example apps/api/.env`, fill in `POSTGRES_DATABASE_MAIN_URL` and `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_POSTGRES_DATABASE_MAIN_URL` with my Postgres URL, then run `pnpm run db:generate && pnpm run db:migrate` from `apps/api`.
-> 4. Verify the baseline: `pnpm run lint && pnpm run type-check && pnpm run test` — all must pass.
-> 5. Before writing any code, read the skill files in `.claude/skills/` and follow them; the example `notes` module is the pattern every new module copies. Never edit generated files, never run `build` or `deploy*` scripts, and never commit unless I ask.
+Hover the block and hit the copy button, then paste it into Claude Code, Cursor, or any coding agent — replace `APP_NAME` first:
+
+```text
+Bootstrap a new project from the template at github.com/fathisiddiqi/starter-monorepo:
+
+1. Run: npx -y github:fathisiddiqi/starter-monorepo APP_NAME --apps api,web,mobile
+   (replace APP_NAME; pick apps from api,web,web-admin,blog,mobile or "all")
+2. cd APP_NAME && pnpm install
+3. If "api" was picked: cp apps/api/.env.example apps/api/.env, fill in
+   POSTGRES_DATABASE_MAIN_URL and
+   CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_POSTGRES_DATABASE_MAIN_URL
+   with my Postgres URL, then run from apps/api:
+   pnpm run db:generate && pnpm run db:migrate
+4. Verify the baseline: pnpm run lint && pnpm run type-check && pnpm run test
+   — all must pass before you report done.
+5. Before writing any code, read the skill files in .claude/skills/ and follow
+   them; the example "notes" module is the pattern every new module copies.
+   Never edit generated files, never run build or deploy* scripts, and never
+   commit unless I ask.
+```
 
 ## Getting Started
 
