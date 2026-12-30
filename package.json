@@ -1,6 +1,9 @@
 {
   "name": "starter",
   "private": true,
+  "bin": {
+    "create-starter-monorepo": "scripts/create.mjs"
+  },
   "scripts": {
     "init": "node scripts/init.mjs",
     "build": "turbo run build",
@@ -16,7 +19,7 @@
     "format": "turbo run format",
     "type-check": "pnpm -r --if-present type-check",
     "test": "pnpm --filter \"./apps/*\" test --run",
-    "prepare": "husky",
+    "prepare": "husky || true",
     "deploy:api:staging": "cd apps/api && pnpm run deploy:staging",
     "deploy:api:production": "cd apps/api && pnpm run deploy:production",
     "deploy:web:staging": "cd apps/web && pnpm run deploy:staging",

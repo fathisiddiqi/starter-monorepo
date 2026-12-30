@@ -53,6 +53,40 @@ const TEXT_EXTENSIONS = new Set([
 ]);
 const SKIP_FILES = new Set(["pnpm-lock.yaml", "init.mjs"]);
 
+const NAME_PATTERN = /^[a-z][a-z0-9-]*$/;
+
+const parseApps = (answer) => {
+  if (answer === "all" || answer === "") return [...APPS];
+  const picked = answer.split(",").map((app) => app.trim()).filter(Boolean);
+  const unknown = picked.filter((app) => !APPS.includes(app));
+  if (unknown.length > 0 || picked.length === 0) return null;
+  return picked;
+};
+
+// Non-interactive mode for agents and CI:
+//   node scripts/init.mjs --name tokokita --apps api,web,mobile
+const readFlags = () => {
+  const args = process.argv.slice(2);
+  const flags = {};
+  for (let i = 0; i < args.length; i += 1) {
+    if (args[i] === "--name") flags.name = args[++i];
+    else if (args[i] === "--apps") flags.apps = args[++i];
+  }
+  if (flags.name !== undefined && !NAME_PATTERN.test(flags.name)) {
+    console.error(`Invalid --name "${flags.name}": use kebab-case.`);
+    process.exit(1);
+  }
+  if (flags.apps !== undefined) {
+    const picked = parseApps(flags.apps);
+    if (!picked) {
+      console.error(`Invalid --apps "${flags.apps}": pick from ${APPS.join(", ")} or "all".`);
+      process.exit(1);
+    }
+    flags.apps = picked;
+  }
+  return flags;
+};
+
 // An async line iterator works the same for a person typing and for piped
 // answers (`printf "name\napi,web\n" | node scripts/init.mjs`), where
 // readline's promise-based question() never settles once stdin closes.
@@ -72,7 +106,7 @@ const ask = async (prompt) => {
 const askName = async () => {
   for (;;) {
     const answer = await ask("Project name (kebab-case): ");
-    if (/^[a-z][a-z0-9-]*$/.test(answer)) return answer;
+    if (NAME_PATTERN.test(answer)) return answer;
     console.log("Use lowercase letters, digits, and dashes, starting with a letter.");
   }
 };
@@ -81,11 +115,9 @@ const askApps = async () => {
   console.log(`\nApps available: ${APPS.join(", ")}`);
   for (;;) {
     const answer = await ask("Apps to keep (comma-separated, or 'all'): ");
-    if (answer === "all" || answer === "") return [...APPS];
-    const picked = answer.split(",").map((app) => app.trim()).filter(Boolean);
-    const unknown = picked.filter((app) => !APPS.includes(app));
-    if (unknown.length === 0 && picked.length > 0) return picked;
-    console.log(`Unknown app(s): ${unknown.join(", ")}. Pick from: ${APPS.join(", ")}`);
+    const picked = parseApps(answer);
+    if (picked) return picked;
+    console.log(`Unknown app(s) in "${answer}". Pick from: ${APPS.join(", ")}`);
   }
 };
 
@@ -111,8 +143,9 @@ const walk = (dir, files = []) => {
   return files;
 };
 
-const name = await askName();
-const apps = await askApps();
+const flags = readFlags();
+const name = flags.name ?? (await askName());
+const apps = flags.apps ?? (await askApps());
 rl.close();
 
 const title = titleCase(name);
@@ -138,6 +171,8 @@ for (const script of Object.keys(rootPackage.scripts)) {
   if (target && !apps.includes(target)) delete rootPackage.scripts[script];
 }
 delete rootPackage.scripts.init;
+// The npx entry point belongs to the starter, not to the new project.
+delete rootPackage.bin;
 writeFileSync(rootPackagePath, `${JSON.stringify(rootPackage, null, 2)}\n`);
 
 // 3. Rename the project everywhere: scope, worker names, app names, docs.
@@ -170,8 +205,9 @@ if (existsSync(skillsDir)) {
   }
 }
 
-// 5. Remove this script.
+// 5. Remove the starter's own tooling.
 rmSync(join(ROOT, "scripts", "init.mjs"), { force: true });
+rmSync(join(ROOT, "scripts", "create.mjs"), { force: true });
 try {
   if (readdirSync(join(ROOT, "scripts")).length === 0) {
     rmSync(join(ROOT, "scripts"), { recursive: true, force: true });

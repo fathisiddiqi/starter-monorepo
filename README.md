@@ -4,14 +4,29 @@ A full-stack monorepo boilerplate: Hono API on Cloudflare Workers, Next.js web a
 
 ## Getting Started
 
-Copy this folder, then personalize it:
+Three ways to start a project from this starter:
 
 ```bash
-pnpm run init     # asks for a project name and which apps to keep
-pnpm install
+# 1. npx — download, rename, and pick apps in one command
+npx github:fathisiddiqi/starter-monorepo my-app --apps api,web,mobile
+cd my-app && pnpm install
+
+# 2. GitHub template — new repo first, then personalize
+gh repo create my-app --template fathisiddiqi/starter-monorepo --private --clone
+cd my-app && pnpm run init && pnpm install
+
+# 3. Plain copy
+cp -R starter-monorepo my-app && cd my-app && pnpm run init && pnpm install
 ```
 
-The init script renames the `@starter/*` scope, worker names, and bundle ids, deletes the apps you did not pick, renames the `.claude/skills/starter-*` skills, and removes itself.
+The init script renames the `@starter/*` scope, worker names, and bundle ids, deletes the apps you did not pick, renames the `.claude/skills/starter-*` skills, and removes itself. It prompts interactively, or runs headless with flags — which is the form AI agents and CI should use:
+
+```bash
+node scripts/init.mjs --name my-app --apps api,web,mobile   # no prompts
+node scripts/init.mjs --name my-app --apps all
+```
+
+Apps available: `api`, `web`, `web-admin`, `blog`, `mobile`.
 
 ### Configure environment
 
