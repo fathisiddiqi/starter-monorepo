@@ -51,6 +51,39 @@ pnpm run dev:mobile:ios      # Expo on the iOS simulator
 pnpm run dev:mobile:android  # Expo on an Android device/emulator
 ```
 
+## For AI Agents
+
+Everything here is scriptable — no step needs a human at a prompt.
+
+**Bootstrap a new project (headless):**
+
+```bash
+npx -y github:fathisiddiqi/starter-monorepo <dir> --name <kebab-name> --apps api,web,mobile
+cd <dir> && pnpm install
+```
+
+`--apps` takes any of `api,web,web-admin,blog,mobile` or `all`. Omitting `--name` derives it from `<dir>`. Inside an already-copied template, the equivalent is `node scripts/init.mjs --name <x> --apps <list>`.
+
+**After bootstrap, in order:**
+
+1. `pnpm install`
+2. If `api` was picked: `cp apps/api/.env.example apps/api/.env`, fill `POSTGRES_DATABASE_MAIN_URL` and the `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_*` twin, then `cd apps/api && pnpm run db:generate && pnpm run db:migrate`
+3. Verify the baseline is green: `pnpm run lint && pnpm run type-check && pnpm run test`
+
+**When writing code,** read the matching skill in `.claude/skills/` first — they are plain markdown and define the house conventions (after init they are renamed `<project>-*`):
+
+| Touching | Read |
+| --- | --- |
+| `apps/api`, `apps/web*`, `packages/schema` | `*-code-style` (+ its `references/`) |
+| `apps/mobile` | `*-mobile-code-style` |
+| any `*.spec.ts(x)` | `*-testing` |
+| tables, repositories, migrations | `*-database` |
+| auth, tenancy, secrets, uploads | `*-security` |
+
+**Guardrails:** never edit generated files (`apps/api/src/db/generated-pg/**`, `worker-configuration.d.ts`, `apps/mobile/src/db/migrations.ts`, `apps/mobile/drizzle/**`); never run `pnpm run build` or `deploy*` scripts; `pnpm run test` is already non-watch, but inside an app use `pnpm exec vitest run` (plain `test` there is watch mode and never exits).
+
+**Done means:** `pnpm run lint`, `pnpm run type-check`, and the touched app's `pnpm exec vitest run` all pass, with real output to show for it.
+
 ## Repository Structure
 
 ```
@@ -99,7 +132,7 @@ pnpm run build                      # turbo build (CI/deploy only)
 
 ## Claude Code
 
-Conventions live in `.claude/skills/starter-*` and are wired into the agents in `.claude/agents/`. Hand a task to the `starter-task` skill (`/starter-task <task>`) to run the implement → review → audit → publish pipeline. See `CLAUDE.md`.
+Conventions live in `.claude/skills/starter-*` and are wired into the agents in `.claude/agents/` (fullstack-engineer, reviewer, ui-auditor, security-auditor, git-publisher) — both travel with every project made from this starter, renamed to the project. Hand a task to the `starter-task` skill (`/starter-task <task>`) to run the implement → review → audit → publish pipeline. `CLAUDE.md` is the entry point Claude Code loads automatically.
 
 ## Notes
 
