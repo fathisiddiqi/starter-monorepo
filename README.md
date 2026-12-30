@@ -1,6 +1,34 @@
-# starter-monorepo
+# ⚡ Cloudflare Monorepo Starter
 
-A full-stack monorepo boilerplate: Hono API on Cloudflare Workers, Next.js web apps, an Astro blog, and an Expo mobile app — sharing zod schemas, TypeScript configs, and Biome configs through workspace packages. The architecture follows a strict layering per app and ships with Claude Code skills and agents that teach the conventions.
+**Full-stack, edge-first, agent-ready.** One monorepo that ships an API on Cloudflare Workers, two Next.js web apps, an Astro blog, and an Expo mobile app — sharing zod schemas, TypeScript configs, and Biome configs through workspace packages, with Claude Code skills and agents that teach the house conventions to any AI coding agent.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com)
+[![Turborepo](https://img.shields.io/badge/Turborepo-monorepo-EF4444?logo=turborepo&logoColor=white)](https://turborepo.dev)
+[![pnpm](https://img.shields.io/badge/pnpm-workspaces-F69220?logo=pnpm&logoColor=white)](https://pnpm.io)
+[![Expo](https://img.shields.io/badge/Expo-SDK%2057-000020?logo=expo&logoColor=white)](https://expo.dev)
+[![Template](https://img.shields.io/badge/GitHub-Use%20this%20template-2ea44f?logo=github)](https://github.com/fathisiddiqi/starter-monorepo/generate)
+
+## ✨ What's inside
+
+- **`apps/api`** — Hono on Cloudflare Workers, Drizzle on Postgres via Hyperdrive, OpenAPI docs, multi-tenant by design (tenant-scoped queries with a guard spec that fails when a filter is missing)
+- **`apps/web` + `apps/web-admin`** — Next.js 16 on Vite (vinext), Tailwind v4, shadcn/ui, react-query, zustand — deployed to Workers
+- **`apps/blog`** — Astro + MDX, deployed with Wrangler
+- **`apps/mobile`** — Expo + expo-router, Tailwind via uniwind, **local-first** Drizzle on expo-sqlite, lingui i18n
+- **`packages/schema`** — one source of truth for request/response shapes (zod v4), consumed by API, web, and mobile
+- **An example `notes` module wired through every layer** — copy its shape for every new feature
+- **`.claude/`** — 7 skills + 5 agents that encode the conventions, so AI agents write code that matches the repo instead of generic defaults
+- **Pick-what-you-need init** — keep only the apps you want; everything renames itself to your project
+
+## 🤖 Copy this prompt into your AI agent
+
+> Bootstrap a new project from the template at `github.com/fathisiddiqi/starter-monorepo`:
+>
+> 1. Run `npx -y github:fathisiddiqi/starter-monorepo APP_NAME --apps api,web,mobile` (replace `APP_NAME`; pick apps from `api,web,web-admin,blog,mobile` or `all`).
+> 2. `cd APP_NAME && pnpm install`
+> 3. If `api` was picked: `cp apps/api/.env.example apps/api/.env`, fill in `POSTGRES_DATABASE_MAIN_URL` and `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_POSTGRES_DATABASE_MAIN_URL` with my Postgres URL, then run `pnpm run db:generate && pnpm run db:migrate` from `apps/api`.
+> 4. Verify the baseline: `pnpm run lint && pnpm run type-check && pnpm run test` — all must pass.
+> 5. Before writing any code, read the skill files in `.claude/skills/` and follow them; the example `notes` module is the pattern every new module copies. Never edit generated files, never run `build` or `deploy*` scripts, and never commit unless I ask.
 
 ## Getting Started
 
@@ -139,3 +167,7 @@ Conventions live in `.claude/skills/starter-*` and are wired into the agents in 
 - Commits follow conventional commits on branches named `<type>/<app>--<name>` (app: `api`, `web`, `web-admin`, `mobile`, `blog`, `all`).
 - Never edit generated files: `apps/api/src/db/generated-pg/**`, `worker-configuration.d.ts`, `apps/mobile/src/db/migrations.ts`, `apps/mobile/drizzle/**`.
 - Deploys run from CI or by hand with `pnpm run deploy:<app>:<env>`; migrations for staging/production belong to the deploy workflow.
+
+## License
+
+[MIT](LICENSE) — use it for anything, attribution appreciated.
