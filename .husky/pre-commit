@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+pnpm lint
+pnpm format
+pnpm type-check
+# Only the specs that import something this commit changes. `pnpm test` runs all.
+# One app at a time with four workers, so a commit does not take over the machine.
+pnpm --filter "./apps/*" --workspace-concurrency=1 test --run --changed --maxWorkers=4

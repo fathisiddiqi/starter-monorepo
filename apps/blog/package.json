@@ -1,0 +1,33 @@
+{
+  "name": "blog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 9002",
+    "lint": "biome check",
+    "lint:fix": "biome check --write src",
+    "format": "biome format --write src",
+    "test": "vitest",
+    "type-check": "astro check",
+    "build": "astro build",
+    "deploy:staging": "astro build --mode staging && wrangler deploy --env staging",
+    "deploy:production": "astro build && wrangler deploy --env production"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.3.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "2.2.0",
+    "@starter/biome": "workspace:*",
+    "@starter/typescript-config": "workspace:*",
+    "typescript": "5.9.2",
+    "vitest": "^4.1.8"
+  }
+}

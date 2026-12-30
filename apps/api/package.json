@@ -1,0 +1,44 @@
+{
+  "name": "api",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy:staging": "wrangler deploy --minify --env staging",
+    "deploy:production": "wrangler deploy --minify --env production",
+    "log": "wrangler tail",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "test": "vitest",
+    "lint": "biome check",
+    "lint:fix": "biome check --write src",
+    "type-check": "tsc --noEmit -p tsconfig-type-check.json",
+    "format": "biome format --write src"
+  },
+  "dependencies": {
+    "@cloudflare/workers-types": "^4.20260530.1",
+    "@scalar/hono-api-reference": "^0.9.37",
+    "@starter/schema": "workspace:*",
+    "@starter/typescript-config": "workspace:*",
+    "bcryptjs": "^3.0.3",
+    "drizzle-orm": "^0.44.6",
+    "hono": "^4.9.10",
+    "hono-openapi": "^1.2.0",
+    "pino": "^10.0.0",
+    "postgres": "^3.4.5",
+    "uuid": "^13.0.0",
+    "zod": "^4.4.3",
+    "zod-to-json-schema": "^3.25.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.0",
+    "@starter/biome": "workspace:*",
+    "@types/bcryptjs": "^3.0.0",
+    "@types/node": "^20.19.42",
+    "@vitest/coverage-v8": "^4.0.18",
+    "drizzle-kit": "^0.31.5",
+    "vitest": "^4.0.18",
+    "wrangler": "^4.172.0"
+  },
+  "license": "MIT"
+}

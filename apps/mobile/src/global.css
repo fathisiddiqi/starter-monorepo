@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "uniwind";
+
+/*
+ * Starter global theme — a neutral palette. Replace the variables per theme
+ * to restyle the whole app; components only use the semantic tokens below.
+ */
+
+@theme static {
+  /* Shape language */
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-chip: 999px;
+}
+
+/* Layout surfaces */
+@utility screen-surface {
+  flex: 1;
+  background-color: var(--color-background);
+}
+
+@utility card-surface {
+  background-color: var(--color-card);
+  border-color: var(--color-border);
+  border-radius: var(--radius-card);
+  border-width: 1px;
+  padding: 16px;
+}
+
+@utility input-surface {
+  min-height: 48px;
+  background-color: var(--color-input);
+  border-color: var(--color-border);
+  border-radius: var(--radius-control);
+  border-width: 1px;
+  color: var(--color-foreground);
+  font-size: 16px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+@utility button-primary {
+  min-height: 48px;
+  align-items: center;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-chip);
+  justify-content: center;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@utility border-hairline {
+  border-width: hairlineWidth();
+}
+
+@layer theme {
+  :root {
+    @variant light {
+      --color-background: #f8fafc;
+      --color-foreground: #0f172a;
+      --color-foreground-secondary: #475569;
+      --color-muted: #94a3b8;
+
+      --color-card: #ffffff;
+      --color-card-foreground: #0f172a;
+      --color-overlay: rgb(15 23 42 / 35%);
+
+      --color-primary: #0f172a;
+      --color-primary-foreground: #ffffff;
+      --color-primary-pressed: #1e293b;
+      --color-primary-soft: #e2e8f0;
+
+      --color-border: #e2e8f0;
+      --color-divider: #f1f5f9;
+      --color-input: #ffffff;
+      --color-placeholder: #94a3b8;
+      --color-ring: #0f172a;
+
+      --color-danger: #dc2626;
+      --color-danger-soft: #fef2f2;
+      --color-success: #16a34a;
+      --color-success-soft: #f0fdf4;
+    }
+
+    @variant calm {
+      --color-background: #f3eee3;
+      --color-foreground: #293d3b;
+      --color-foreground-secondary: #52645e;
+      --color-muted: #68766b;
+
+      --color-card: #fffdf7;
+      --color-card-foreground: #293d3b;
+      --color-overlay: rgb(15 23 42 / 35%);
+
+      --color-primary: #0f766e;
+      --color-primary-foreground: #ffffff;
+      --color-primary-pressed: #115e59;
+      --color-primary-soft: #dce8d9;
+
+      --color-border: #c9c8b5;
+      --color-divider: #dedbca;
+      --color-input: #fffdf7;
+      --color-placeholder: #68766b;
+      --color-ring: #0f766e;
+
+      --color-danger: #be123c;
+      --color-danger-soft: #fff1f2;
+      --color-success: #15803d;
+      --color-success-soft: #f0fdf4;
+    }
+
+    @variant dark {
+      --color-background: #0f172a;
+      --color-foreground: #f8fafc;
+      --color-foreground-secondary: #cbd5e1;
+      --color-muted: #64748b;
+
+      --color-card: #1e293b;
+      --color-card-foreground: #f8fafc;
+      --color-overlay: rgb(0 0 0 / 60%);
+
+      --color-primary: #e2e8f0;
+      --color-primary-foreground: #0f172a;
+      --color-primary-pressed: #cbd5e1;
+      --color-primary-soft: #334155;
+
+      --color-border: #334155;
+      --color-divider: #1e293b;
+      --color-input: #1e293b;
+      --color-placeholder: #64748b;
+      --color-ring: #e2e8f0;
+
+      --color-danger: #f87171;
+      --color-danger-soft: #450a0a;
+      --color-success: #4ade80;
+      --color-success-soft: #052e16;
+    }
+  }
+}

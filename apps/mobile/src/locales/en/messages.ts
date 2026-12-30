@@ -1,0 +1,18 @@
+export const messages: Record<string, string> = {
+  Notes: "Notes",
+  Settings: "Settings",
+  "Add note": "Add note",
+  Add: "Add",
+  "Edit note": "Edit note",
+  Title: "Title",
+  Content: "Content",
+  Save: "Save",
+  Delete: "Delete",
+  Back: "Back",
+  "No notes yet. Create your first one.": "No notes yet. Create your first one.",
+  "Search notes": "Search notes",
+  Theme: "Theme",
+  Language: "Language",
+  Light: "Light",
+  Calm: "Calm",
+};

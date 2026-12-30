@@ -1,0 +1,45 @@
+{
+  "name": "starter",
+  "private": true,
+  "scripts": {
+    "init": "node scripts/init.mjs",
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "dev:api": "cd apps/api && pnpm run dev",
+    "dev:web": "cd apps/web && pnpm run dev",
+    "dev:web-admin": "cd apps/web-admin && pnpm run dev",
+    "dev:blog": "cd apps/blog && pnpm run dev",
+    "dev:mobile:android": "cd apps/mobile && pnpm run android",
+    "dev:mobile:ios": "cd apps/mobile && pnpm run ios",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "format": "turbo run format",
+    "type-check": "pnpm -r --if-present type-check",
+    "test": "pnpm --filter \"./apps/*\" test --run",
+    "prepare": "husky",
+    "deploy:api:staging": "cd apps/api && pnpm run deploy:staging",
+    "deploy:api:production": "cd apps/api && pnpm run deploy:production",
+    "deploy:web:staging": "cd apps/web && pnpm run deploy:staging",
+    "deploy:web:production": "cd apps/web && pnpm run deploy:production",
+    "deploy:web-admin:staging": "cd apps/web-admin && pnpm run deploy:staging",
+    "deploy:web-admin:production": "cd apps/web-admin && pnpm run deploy:production",
+    "deploy:blog:staging": "cd apps/blog && pnpm run deploy:staging",
+    "deploy:blog:production": "cd apps/blog && pnpm run deploy:production"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260530.1",
+    "husky": "^9.1.7",
+    "turbo": "^2.9.16",
+    "typescript": "5.9.2",
+    "wrangler": "^4.172.0"
+  },
+  "packageManager": "pnpm@10.18.1",
+  "pnpm": {
+    "overrides": {
+      "zod": "^4.4.3"
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

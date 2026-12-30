@@ -1,0 +1,24 @@
+{
+  "name": "@starter/schema",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Shared zod schemas for DTOs and responses",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": {
+      "types": "./index.ts",
+      "default": "./index.ts"
+    },
+    "./*": {
+      "types": "./*.ts",
+      "default": "./*.ts"
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "zod": "^4.4.3"
+  }
+}
